@@ -340,6 +340,12 @@
     display:grid; grid-template-columns:repeat(3, minmax(0,230px)); grid-auto-rows:minmax(68px,auto);
     justify-content:center; gap:14px; margin-top:30px;
   }
+  /* dernier vaisseau ajouté : dans la case libre au-dessus du multirôle */
+  .home-latest{
+    grid-area:1 / 2; align-self:center; margin:0;
+    font-size:10.5px; color:var(--ink-faint); line-height:1.6;
+  }
+  .home-latest b{display:block; font-weight:600; color:var(--ink-dim);}
   .home-tile{
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:16px 14px;
     background:var(--panel); color:var(--ink); font:inherit; cursor:pointer;
@@ -361,12 +367,13 @@
   .home-tile[data-role="combat"]{grid-area:3 / 3 / span 2;}
   @media (max-width:700px){
     .home-grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:20px;}
+    .home-grid .home-latest{grid-area:1 / 1 / auto / span 2;}
     .home-grid .home-tile{grid-area:auto;}
-    .home-grid .home-tile[data-role="exploration"]{grid-area:1 / 1;}
-    .home-grid .home-tile[data-role="transport"]{grid-area:1 / 2;}
-    .home-grid .home-tile[data-role="multirole"]{grid-area:2 / 1 / auto / span 2;}
-    .home-grid .home-tile[data-role="mining"]{grid-area:3 / 1;}
-    .home-grid .home-tile[data-role="combat"]{grid-area:3 / 2;}
+    .home-grid .home-tile[data-role="exploration"]{grid-area:2 / 1;}
+    .home-grid .home-tile[data-role="transport"]{grid-area:2 / 2;}
+    .home-grid .home-tile[data-role="multirole"]{grid-area:3 / 1 / auto / span 2;}
+    .home-grid .home-tile[data-role="mining"]{grid-area:4 / 1;}
+    .home-grid .home-tile[data-role="combat"]{grid-area:4 / 2;}
   }
   @media (prefers-reduced-motion:reduce){ .home-tile{transition:none;} }
   .empty-icon{font-size:26px; color:var(--amber-dim); margin-bottom:14px;}
@@ -665,6 +672,9 @@ const SUBGAMEPLAY = {
   ],
 };
 
+// Affiché sur la page d'accueil. À changer à chaque nouveau vaisseau ajouté au site.
+const LATEST_SHIP = 'Anaconda Mk II';
+
 // Vaisseaux recommandés (étoile et raison sur la carte).
 // Clé : catégorie ou branche, puis nom du vaisseau.
 const RECOMMENDED = {
@@ -674,8 +684,8 @@ const RECOMMENDED = {
   },
   exploration: {
     "Hauler": 'Best early-game price / range ratio',
-    "Mandalay": 'Longest fitted jump, ideal for exobiology',
-    "Caspian Explorer": 'Greatest autonomy, perfect for long haul',
+    "Mandalay": 'Best single jump potential',
+    "Caspian Explorer": 'Best long range explorer',
   },
   versatile: {
     "Type-11 Prospector": 'Best mining ship, all categories',
@@ -752,8 +762,8 @@ const FRENCH = {
   'Best medium multipurpose ship': 'Meilleur multi-rôle taille moyenne',
   'Best large multipurpose ship': 'Meilleur multi-rôle taille grande',
   'Best early-game price / range ratio': 'Meilleur rapport prix / portée en début de jeu',
-  'Longest fitted jump, ideal for exobiology': "Plus gros saut monté, idéal pour l'exobiologie",
-  'Greatest autonomy, perfect for long haul': 'Plus grande autonomie, parfait longue distance',
+  'Best single jump potential': 'Meilleur potentiel de saut unique',
+  'Best long range explorer': 'Meilleur explorateur longue distance',
   'Best mining ship, all categories': 'Meilleur vaisseau de minage, toutes catégories',
   'Best medium cargo ship': 'Meilleur cargo taille moyenne',
   'Best large cargo ship': 'Meilleur cargo taille grande',
@@ -1053,12 +1063,7 @@ function createCard(s, {x, y, color, statMode, recommendedReason}){
 }
 
 // Silhouettes en filaire par vaisseau : "largeur hauteur|contour|arêtes intérieures".
-// Sources : 38 vaisseaux d'après une planche de dessins et 5 d'après des images
-// du jeu ; le Caspian est une
-// maquette 3D approximative faite d'après une de ces images ; les Mandalay, Corsair,
-// Cobra Mk V, Type-8 et Python Mk II viennent des rendus de Pizza42 (thingiverse.com/Pizza42, CC BY-SA : crédit
-// obligatoire, partage sous la même licence). Les vaisseaux restent la propriété de
-// Frontier Developments.
+// Les vaisseaux restent la propriété de Frontier Developments.
 const SHIP_SHAPES = {
   "Type-10 Defender": "200 172|M0 128 28 96 20 84 24 68 4 56 0 48 24 44 60 16 72 0 88 12 88 24 104 40 152 16 168 28 200 104 192 128 184 132 168 152 144 160 136 168 124 164 112 172 80 160 52 140 16 144Z|M88 12 60 16M124 164 144 160M28 96 44 124M44 124 0 128M44 124 16 144M88 24 64 24M64 24 88 12M24 68 28 96M24 44 4 56M24 44 24 68M60 16 64 24M64 24 24 44M64 24 72 64M72 64 24 44M144 160 120 128M120 128 168 152M168 28 104 40M200 104 168 96M168 96 168 28M72 64 24 68M44 124 52 140M80 160 120 128M120 128 112 172M60 104 88 120M88 120 52 140M52 140 60 104M88 120 120 128M80 160 88 120M168 96 104 40M124 164 120 128M168 96 120 128M120 128 104 40M168 152 168 96M168 96 184 132M72 64 28 96M104 40 88 120M88 120 72 64M72 64 104 40M44 124 60 104M72 64 60 104M60 104 28 96M192 128 168 96M88 24 72 64",
   "Fer-de-Lance": "200 158|M0 84 16 80 8 60 16 44 12 32 32 40 64 16 76 0 84 16 100 28 112 16 120 20 128 40 196 140 200 152 192 160 180 156 56 116 20 100Z|M84 16 64 16M16 80 20 100M32 40 16 44M192 160 196 140M180 156 196 140M32 40 40 56M40 56 16 44M40 56 8 60M120 20 100 28M128 40 100 28M100 28 68 60M68 60 84 16M68 60 64 16M40 56 16 80M16 80 52 80M52 80 20 100M52 80 56 116M56 116 144 112M144 112 180 156M144 112 196 140M144 112 128 40M68 60 52 80M52 80 40 56M40 56 68 60M100 28 112 72M112 72 68 60M52 80 88 88M88 88 56 116M144 112 112 72M112 72 128 40M88 88 144 112M88 88 112 72M88 88 68 60M64 16 40 56",
@@ -1284,7 +1289,10 @@ function renderEmptyState(tree){
       <div class="empty-icon">✦</div>
       <p class="empty-title">${L('Choisis une spécialité pour afficher son arbre', 'Pick a specialty to display its tree')}</p>
       <p class="empty-sub">${L("Chaque carte ci-dessous ouvre l'arbre de progression correspondant, à lire de haut en bas.", 'Each card below opens the matching progression tree, to be read from top to bottom.')}</p>
-      <div class="home-grid">${ROLES.map(homeTile).join('')}</div>
+      <div class="home-grid">
+        <p class="home-latest">${L('Dernier vaisseau ajouté', 'Latest ship added')}<b>${LATEST_SHIP}</b></p>
+        ${ROLES.map(homeTile).join('')}
+      </div>
       <p class="home-disclaimer">${L(
         "<b>Ces recommandations, c'est mon avis.</b> C'est ok si vous n'êtes pas d'accord ! Si vous avez des suggestions, n'hésitez pas à me contacter sur Discord.",
         "<b>These recommendations are my opinion.</b> It's fine if you disagree! If you have any suggestions, feel free to contact me on Discord.")}</p>
@@ -1444,10 +1452,10 @@ function centerTree(){
  *   level : de 0 à 5 crans ;
  *   notes : lignes facultatives affichées sous les crans, en [français, anglais]. */
 const RELIABILITY = {
-  transport:   {level: 5},
-  exploration: {level: 5},
-  mining:      {level: 4},
-  multirole:   {level: 3},
+  transport:   {level: 5, notes: [['Plus de soute = plus mieux', 'More cargo = more better']]},
+  exploration: {level: 5, notes: [['Le plus grand saut gagne.', 'The bigger jump wins.']]},
+  mining:      {level: 4, notes: [['Le Type-11 gagne. Pour le reste, à toi de voir.', 'The Type-11 wins. The rest is up to you.']]},
+  multirole:   {level: 3, notes: [["C'est flexible. Les recommandations aussi.", "It's flexible. Recommendations are too."]]},
   combat:      {level: 1, notes: [
     ['(la personne qui a fait ce site ne joue pas beaucoup en combat)', "(the player who made this doesn't play much combat)"],
     ['Le combat demande un travail de build très poussé : les stats sont donc surtout indicatives.',
