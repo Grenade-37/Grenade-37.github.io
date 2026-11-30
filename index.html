@@ -36,7 +36,7 @@
     --sco: #4fd1e0;
   }
   *{box-sizing:border-box;}
-  html,body{margin:0; padding:0; overflow-anchor:none;}
+  html,body{margin:0; padding:0;}
   /* halo du fond : prend la couleur de l'onglet ouvert, ambre sinon */
   @property --glow{syntax:'<color>'; inherits:false; initial-value:#ff9f1c;}
   body{
@@ -50,34 +50,32 @@
   }
   h1,h2{font-family:'Space Grotesk', sans-serif;}
 
-  /* ========== en-tête (--t va de 0 à 1 pendant le défilement) ========== */
+  /* ========== en-tête : fixe, toujours déployé ========== */
   header{
-    --t: 0;
     position:sticky; top:0; z-index:50;
     padding:0 32px;
     border-bottom:1px solid var(--line);
     background:rgba(8,9,11,0.94);
     backdrop-filter:blur(6px);
-    overflow-anchor:none;
   }
   .top-row{
     display:flex; align-items:center; gap:34px; max-width:1500px; margin:0 auto;
-    min-height:calc(78px - var(--t)*22px);
+    min-height:78px;
   }
   /* marque : le sigle, le nom complet dessous */
-  h1{margin:0; font-size:calc(30px - var(--t)*9px); line-height:1; font-weight:700; letter-spacing:0.04em; white-space:nowrap;}
+  h1{margin:0; font-size:30px; line-height:1; font-weight:700; letter-spacing:0.04em; white-space:nowrap;}
   .brand-mark{display:block; color:var(--ink);}
   .brand-mark span{color:var(--amber);}
   .brand-name{
-    display:block; overflow:hidden;
-    margin-top:calc(5px*(1 - var(--t))); max-height:calc(14px*(1 - var(--t))); opacity:calc(1 - var(--t));
+    display:block;
+    margin-top:5px;
     color:var(--ink-faint); font-size:9.5px; line-height:1.4; font-weight:500; letter-spacing:0.2em; text-transform:uppercase;
   }
 
   /* ========== onglets : les crans inclinés de la jauge de fiabilité ========== */
   .tabs{display:flex; gap:5px; margin-left:14px; padding:0 6px;}
   .tab{
-    height:calc(36px - var(--t)*6px); padding:0 20px; transform:skewX(-18deg);
+    height:36px; padding:0 20px; transform:skewX(-18deg);
     border:none; border-bottom:3px solid color-mix(in srgb, var(--tc) 55%, transparent);
     background:rgba(255,255,255,0.045); color:var(--ink-dim);
     font-family:inherit; font-size:12px; cursor:pointer;
@@ -490,7 +488,6 @@
     font-size:10.5px; color:var(--ink-faint); line-height:1.6;
   }
   .home-latest b{display:block; font-weight:600; color:var(--ink-dim);}
-  .home-dated{display:block; margin-top:4px; font-size:9.5px;}
   .home-tile{
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:16px 14px;
     background:var(--panel); color:var(--ink); font:inherit; cursor:pointer;
@@ -815,9 +812,6 @@ const SUBGAMEPLAY = {
 };
 
 // Affiché sur la page d'accueil. À changer à chaque nouveau vaisseau ajouté au site.
-// Date du dernier relevé des montages et des sauts, en [français, anglais]. Les prix des
-// vaisseaux seuls viennent de l'export de départ et ne sont pas concernés.
-const DATA_DATE = ['novembre 2026', 'November 2026'];
 // Prix pas encore confirmés en jeu : la carte et la fiche le signalent.
 // Retirer le nom dès que le prix en crédits est vérifié au chantier naval.
 const UNCONFIRMED_PRICES = new Set(['Anaconda Mk II']);
@@ -1477,7 +1471,7 @@ function renderEmptyState(tree){
         "Quel vaisseau acheter ensuite ? Descends l'arbre au fil de tes crédits : les vaisseaux vont du moins cher au plus cher. Quand il se divise, suis ton style de jeu. Clique sur un vaisseau pour voir ses stats.",
         'Which ship should you buy next? Work your way down the tree as your credits grow: ships go from cheapest to most expensive. When it splits, follow your play style. Click a ship to see its stats.')}</p>
       <div class="home-grid">
-        <p class="home-latest">${L('Dernier vaisseau ajouté', 'Latest ship added')}<b>${LATEST_SHIP}</b><span class="home-dated">${L('Sauts et prix approximatifs : ', 'Jumps and approx. prices: ')}${L(...DATA_DATE)}</span></p>
+        <p class="home-latest">${L('Dernier vaisseau ajouté', 'Latest ship added')}<b>${LATEST_SHIP}</b></p>
         ${ROLES.map(homeTile).join('')}
       </div>
       <p class="home-disclaimer">${L(
@@ -2492,29 +2486,11 @@ document.addEventListener('keydown', e => {
 
 window.addEventListener('hashchange', openTabFromAddress);
 
-// L'en-tête se réduit en suivant le défilement. overflow-anchor:none (voir CSS)
-// évite que le navigateur corrige le défilement et fasse osciller la page.
-const HEADER_SHRINK_RANGE = 80; // pixels défilés avant la réduction complète
-const headerElement = document.querySelector('header');
-let headerFrame = null;
-
-function updateHeaderShrink(){
-  headerFrame = null;
-  const t = Math.min(1, Math.max(0, window.scrollY / HEADER_SHRINK_RANGE));
-  headerElement.style.setProperty('--t', t);
-  headerElement.classList.toggle('compact', t > 0.5);
-}
-
-window.addEventListener('scroll', () => {
-  if(headerFrame === null) headerFrame = requestAnimationFrame(updateHeaderShrink);
-}, {passive: true});
-
 /* ============================== 8. DÉMARRAGE ============================== */
 
 applyStaticTexts();
 loadShips(DEFAULT_CSV);
 openTabFromAddress();
-updateHeaderShrink();
 </script>
 
 </body>
