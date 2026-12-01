@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://grenade-37.github.io/">
 <meta property="og:site_name" content="EDST">
-<meta property="og:image" content="https://grenade-37.github.io/og-image.png">
+<meta property="og:image" content="https://grenade-37.github.io/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="EDST, Elite Dangerous Ship Tree: multirole, exploration, transport, mining and combat">
@@ -299,12 +299,13 @@
   @media (max-width:900px){ .price-locked{right:16px; top:56px;} }
   @media (max-width:700px){ .price-locked{position:relative; top:auto; right:auto; width:max-content; margin:8px auto 0;} }
   @media (prefers-reduced-motion:reduce){ .price-switch.refused{animation:none;} }
-  /* étiquette des vaisseaux qui peuvent emporter le Nomad */
-  .tag-nomad{
+  /* étiquettes des vaisseaux qui peuvent emporter le Nomad (explo) ou le Rhino (minage) */
+  .tag-nomad, .tag-rhino, .tag-repeater{
     padding:0 5px; border:1px solid var(--ink-dim); border-radius:3px; background:var(--bg); color:var(--ink);
     font-size:8.5px; font-weight:600; line-height:13px; letter-spacing:.04em;
   }
-  .node > .tag-nomad{position:absolute; top:-8px; left:46px; z-index:3;}
+  .node > .tag-nomad, .node > .tag-rhino{position:absolute; top:-8px; left:46px; z-index:3;}
+  .node > .tag-repeater{position:absolute; top:-8px; left:94px; z-index:3; white-space:nowrap;}
   .tree-repriced .price{animation:price-pop .42s cubic-bezier(.34,1.56,.64,1);}
   @keyframes price-pop{
     from{opacity:0; transform:translateY(7px);}
@@ -524,7 +525,7 @@
 
   /* ========== fiche détaillée ========== */
   .detail-panel{
-    position:fixed; right:0; top:0; bottom:0; width:300px; z-index:100;
+    position:fixed; right:0; top:0; bottom:0; width:400px; z-index:100;
     padding:24px 22px; overflow-y:auto;
     background:var(--panel); border-left:1px solid var(--line);
     transform:translateX(100%); visibility:hidden;
@@ -550,8 +551,11 @@
   }
   .dp-note{margin:10px 0 0; font-size:11px; line-height:1.6; color:var(--ink-dim);}
   .dp-note.warn{color:var(--amber);}
-  .dp-why{margin:14px 0 0; padding:10px 12px; border-left:2px solid var(--gauge); background:rgba(255,255,255,.03);}
-  .dp-why p{margin:0; font-size:12px; line-height:1.6; color:var(--ink);}
+  .dp-why{margin:4px 0 14px; padding:12px 14px; border:1px solid var(--gauge); border-left-width:5px; border-radius:6px;
+    background:rgba(255,255,255,.06); background:color-mix(in srgb, var(--gauge) 13%, transparent);}
+  .dp-why strong{display:block; font-size:15px; line-height:1.35; color:#fff;}
+  .dp-why p{margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--ink);}
+  .dp-why p:empty{display:none;}
   .dp-note a{color:var(--ink);}
   .dp-row{
     display:flex; justify-content:space-between; gap:14px; padding:7px 0;
@@ -642,7 +646,7 @@
   <span class="price-option" data-mode="base" id="price-base">Ship only</span>
   <span class="price-option" data-mode="fitted" id="price-fitted">Ship + modules</span>
 </button>
-<p class="price-locked" id="price-locked" role="status" hidden>im not doing all that math</p>
+<p class="price-locked" id="price-locked" role="status" hidden>too many possibilities, can't calculate</p>
 <div class="canvas-wrap">
   <div class="legend" id="legend"></div>
   <div class="tree" id="tree"></div>
@@ -694,7 +698,7 @@ Asp Scout,3961154,exploration,medium,74,36,30.3,255,348,140,120,2,2,0,0,,165,1x2
 Beluga Liner,84532796,transport;exploration,large,370,184,27.0,230,323,950,280,0,5,0,0,,102,1x2|3x4|4x1|5x2|6x4,7,7,29.19,61.11,147929099,67016679,32.38,167245116,338,,,147757928,168,6C,yes
 Caspian Explorer,201700337,exploration,large,434,182,45.6,242,334,825,500,0,6,1,0,gold,119,1x4|2x1|3x1|4x2|5x4|6x2|7x1,8,7,48.11,87.02,257330825,70460410,53.55,,,,,,,7D,yes
 Cobra Mk III,349718,transport;multirole,small,64,30,26.4,325,464,180,80,2,2,0,0,,150,1x3|2x3|4x3,4,4,,,,,,2413566,48,,,,,,
-Cobra Mk IV,764720,multirole,small,92,44,23.3,228,342,210,120,3,2,0,0,,130,1x3|2x2|3x2|4x4,4,4,,,,,,,,,,,,,
+Cobra Mk IV,764720,none,small,92,44,23.3,228,342,210,120,3,2,0,0,,130,1x3|2x2|3x2|4x4,4,4,,,,,,,,,,,,,
 Cobra Mk V,1993861,combat,small,110,54,30.6,338,478,150,160,2,3,0,0,gold,201,1x2|2x1|3x3|4x3|5x1,4,4,,,,,,,,,13884630,,,,
 Corsair,79291731,combat;multirole,medium,318,158,35.4,325,412,265,235,0,3,3,0,gold,116,1x2|2x1|3x1|4x1|5x3|6x3,5,5,,,,,,,,,270893952,,,,
 Diamondback Explorer,1894760,exploration,small,60,28,37.7,284,371,260,150,0,2,1,0,,138,1x3|2x2|3x2|4x2,5,5,41.19,80.49,8423809,10264320,45.17,,,,,,,4C,
@@ -864,6 +868,16 @@ const NODE_H_DEFAULT = 74;
 // (colonne fighterbay du CSV).
 const canCarryNomad = ship => ship.fighterBay === 'yes';
 const nomadTag = () => `<span class="tag-nomad" title="${L('Peut emporter le Nomad', 'Can carry the Nomad')}">NOMAD</span>`;
+// Le Rhino demande un grand hangar à véhicules planétaires : liste officielle de Frontier
+// (annonce du 2 septembre 2026), plus l'Anaconda Mk II, sorti ensuite, qui l'accepte.
+const RHINO_CARRIERS = new Set(["Alliance Crusader","Anaconda","Anaconda Mk II","Beluga Liner","Caspian Explorer",
+  "Federal Corvette","Federal Gunship","Imperial Cutter","Keelback","Krait Mk II","Panther Clipper Mk II",
+  "Type-9 Heavy","Type-10 Defender","Type-11 Prospector"]);
+const canCarryRhino = ship => RHINO_CARRIERS.has(ship.name);
+const rhinoTag = () => `<span class="tag-rhino" title="${L('Peut emporter le Rhino', 'Can carry the Rhino')}">RHINO</span>`;
+// Nombre de Mining Volley Repeaters que le vaisseau peut monter.
+const REPEATERS = {"Type-11 Prospector": 1, "Anaconda Mk II": 2};
+const repeaterTag = (count = 1) => `<span class="tag-repeater" title="${L('Peut monter le Mining Volley Repeater', 'Can fit the Mining Volley Repeater')}">REPEATER${count > 1 ? ' x' + count : ''}</span>`;
 const CARD_NODE_H = { combat: 106, exploration: 108, mining: 118 }; // cartes à deux rangées
 const H_GAP = 22;
 const LEVEL_GAP = 34;      // écart vertical minimal entre deux paliers
@@ -1202,6 +1216,8 @@ function createCard(s, {x, y, color, statMode, recommendedReason}){
     ${recommendedReason ? `<div class="rec-badge" title="${L('Recommandé', 'Recommended')}">★</div>` : ''}
     ${s.faction === 'gold' ? scoTag() : ''}
     ${activeRole === 'exploration' && canCarryNomad(s) ? nomadTag() : ''}
+    ${activeRole === 'mining' && canCarryRhino(s) ? rhinoTag() : ''}
+    ${activeRole === 'mining' && REPEATERS[s.name] ? repeaterTag(REPEATERS[s.name]) : ''}
     ${shipShape(s.name, 'node-shape')}
     <div class="node-top">
       <div class="icon-slot">${escapeHTML(s.size.charAt(0).toUpperCase() || '?')}</div>
@@ -1673,7 +1689,8 @@ function renderLegend(role){
     <span><i class="swatch fed"></i>${L('Fédération', 'Federation')}</span>
     <span><i class="swatch emp"></i>Empire</span>
     <span>${scoTag()}${L('Optimisé Supercruise Overcharge', 'Supercruise Overcharge optimised')}</span>
-    ${role?.key === 'exploration' ? `<span>${nomadTag()}${L('Peut emporter le Nomad', 'Can carry the Nomad')}</span>` : ''}`;
+    ${role?.key === 'exploration' ? `<span>${nomadTag()}${L('Peut emporter le Nomad', 'Can carry the Nomad')}</span>` : ''}
+    ${role?.key === 'mining' ? `<span>${rhinoTag()}${L('Peut emporter le Rhino', 'Can carry the Rhino')}</span><span>${repeaterTag()}Mining Volley Repeater</span>` : ''}`;
 }
 
 /* ============================== 7. INTERFACE ============================== */
@@ -1816,134 +1833,132 @@ const WHY_HERE = {
   multirole: {
     "Sidewinder": ["Le point faible, c'est qu'il est NUL en tout. Le point fort c'est qu'il est nul en TOUT.",
       "The weak point is that it is BAD at everything. The strong point is that it is bad at EVERYTHING."],
-    "Cobra Mk III": ["Il monte à 464 m/s en boost, prend jusqu'à 64 t de soute et coûte encore très peu. C'est un bon premier polyvalent.",
-      "It boosts to 464 m/s, holds up to 64 t of cargo and is still very cheap. It makes a good first all-rounder."],
-    "Cobra Mk IV": ["Il a plus de place que le Cobra Mk III (92 t de soute au maximum contre 64), mais il est nettement plus lent.",
-      "It has more room than the Cobra Mk III (up to 92 t of cargo against 64), but it is much slower."],
-    "Dolphin": ["Ce petit vaisseau abordable peut faire un peu de commerce, emmener des passagers et voyager correctement (32 al indicatifs).",
-      "This small, affordable ship can trade a little, carry passengers and travel reasonably far (32 ly indicative)."],
-    "Krait Mk II": ["Ce vaisseau moyen a trois grands points d'ancrage, jusqu'à 230 t de soute et un hangar à chasseurs. Il passe facilement d'une activité à l'autre.",
-      "This medium ship has three large hardpoints, up to 230 t of cargo and a fighter bay. It switches easily from one activity to another."],
-    "Python": ["Il prend jusqu'à 294 t de soute et porte trois grands points d'ancrage, tout en se posant sur les plateformes moyennes.",
-      "It holds up to 294 t of cargo and has three large hardpoints, and it still fits medium pads."],
-    "Corsair": ["Parmi les vaisseaux moyens de cet arbre, il a la plus grande soute (318 t) et le meilleur saut indicatif (35 al). Il a aussi trois grands points d'ancrage.",
-      "Among the medium ships in this tree, it has the biggest hold (318 t) and the best indicative jump (35 ly). It also has three large hardpoints."],
-    "Anaconda": ["C'est le premier grand polyvalent de l'arbre, avec jusqu'à 470 t de soute, un très gros point d'ancrage et 39 al de saut indicatif.",
-      "It is the first large all-rounder in the tree, with up to 470 t of cargo, one huge hardpoint and a 39 ly indicative jump."],
-    "Imperial Cutter": ["Il a la plus grande soute de cet arbre (794 t) et les plus gros boucliers de base (600 MJ). En revanche, il est peu agile, saute moins loin que les deux Anaconda et demande un grade impérial.",
-      "It has the biggest hold in this tree (794 t) and the strongest base shields (600 MJ). However, it is not agile, jumps less far than both Anacondas and requires an Imperial rank."],
-    "Anaconda Mk II": ["Il prend jusqu'à 750 t de soute et a le meilleur saut indicatif de la catégorie (50 al). On peut lui confier à peu près toutes les activités.",
-      "It holds up to 750 t of cargo and has the best indicative jump in the category (50 ly). It can take on just about any activity."],
+    "Cobra Mk III": ["Ton premier vrai couteau suisse. Il fonce à 464 m/s en boost, prend jusqu'à 64 t de soute et coûte trois fois rien.",
+      "Your first real Swiss army knife. It hits 464 m/s on boost, holds up to 64 t of cargo and costs next to nothing."],
+    "Dolphin": ["Le bon plan à petit prix. Un peu de commerce, des passagers, de la balade (32 al indicatifs) : il fait tout ça sans te ruiner.",
+      "The bargain pick. A bit of trade, some passengers, some travel (32 ly indicative), and it won't empty your wallet."],
+    "Krait Mk II": ["Un vaisseau moyen qui sait aussi se battre. Trois grands points d'ancrage, un hangar à chasseurs et jusqu'à 230 t de soute : change de métier quand tu veux.",
+      "A medium ship that can really fight. With three large hardpoints, a fighter bay and up to 230 t of cargo, you can switch jobs whenever you like."],
+    "Python": ["Le passe-partout des plateformes moyennes. Jusqu'à 294 t de soute et trois grands points d'ancrage, dans un vaisseau qui se pose encore aux avant-postes.",
+      "The go-anywhere medium. Up to 294 t of cargo and three large hardpoints, in a ship that still lands at outposts."],
+    "Corsair": ["Le meilleur choix en taille moyenne. Dans cet arbre, aucun moyen n'a plus de soute (318 t) ni un meilleur saut indicatif (35 al), et il garde trois grands points d'ancrage.",
+      "The best pick in medium size. No medium ship in this tree has a bigger hold (318 t) or a better indicative jump (35 ly), and it still has three large hardpoints."],
+    "Anaconda": ["Le premier géant à tout faire. Jusqu'à 470 t de soute, un très gros point d'ancrage et 39 al de saut indicatif.",
+      "Your first do-everything giant. Up to 470 t of cargo, one huge hardpoint and a 39 ly indicative jump."],
+    "Imperial Cutter": ["Le colosse de l'Empire. Plus grosse soute (794 t) et plus gros boucliers de base (600 MJ) de l'arbre. Prépare ton grade impérial, et ne compte pas sur son agilité.",
+      "The Empire's colossus. It has the biggest hold (794 t) and strongest base shields (600 MJ) in the tree. You'll need the Imperial rank, and don't expect agility."],
+    "Anaconda Mk II": ["Le grand polyvalent à viser. Jusqu'à 750 t de soute et le meilleur saut indicatif de la catégorie (50 al) : il peut à peu près tout faire.",
+      "The large all-rounder to aim for. Up to 750 t of cargo and the best indicative jump in the category (50 ly), so it can do just about anything."],
   },
   exploration: {
     "Sidewinder": ["Le point faible, c'est qu'il est NUL en tout. Le point fort c'est qu'il est nul en TOUT.",
       "The weak point is that it is BAD at everything. The strong point is that it is bad at EVERYTHING."],
-    "Hauler": ["Pour commencer à explorer dans la Bulle et autour, c'est le meilleur choix. Il coûte presque rien et saute bien plus loin que le Sidewinder (32 al une fois amélioré, 60 al avec ingénierie).",
-      "It is the best pick to start exploring in and around the Bubble. It costs next to nothing and jumps much farther than the Sidewinder (32 ly upgraded, 60 ly engineered)."],
-    "Diamondback Scout": ["Il saute à peu près aussi loin que le Hauler et a de meilleurs boucliers de base (120 MJ contre 50), donc plus de marge en cas de pépin.",
-      "It jumps about as far as the Hauler and has better base shields (120 MJ against 50), so you have more margin if something goes wrong."],
-    "Dolphin": ["Pour un petit prix, il va vite et loin, en balade courte comme en long voyage. Il saute à 34 al une fois amélioré et à 70 al avec ingénierie.",
-      "For a low price, it goes fast and far, on short trips and long ones. It jumps 34 ly upgraded and 70 ly engineered."],
-    "Diamondback Explorer": ["C'est le premier vrai explorateur de l'arbre et il saute très loin pour son prix (41 al une fois amélioré, 80 al avec ingénierie). Il manque surtout de place à bord.",
-      "It is the first true explorer in the tree and jumps very far for its price (41 ly upgraded, 80 ly engineered). Its main limit is internal space."],
-    "Imperial Courier": ["On le prend pour la vitesse, car il a le boost le plus élevé de l'arbre (608 m/s). Il est à l'aise dans les régions riches en étoiles et pour l'exobiologie. D'autres sautent plus loin.",
-      "You pick it for speed, since it has the highest boost in the tree (608 m/s). It does well in star-dense regions and for exobiology. Other ships jump farther."],
-    "Asp Scout": ["Il est plus agile que le Dolphin et saute presque aussi loin. Si seule la portée compte, le Dolphin coûte moins cher.",
-      "It is more agile than the Dolphin and jumps about as far. If only range matters, the Dolphin is cheaper."],
-    "Asp Explorer": ["Cet explorateur moyen a de grands emplacements internes et saute à 76 al avec ingénierie. Le Diamondback Explorer va plus loin pour moins cher.",
-      "This medium explorer has large internal slots and jumps 76 ly engineered. The Diamondback Explorer goes farther for less."],
-    "Mandalay": ["Il a le meilleur saut unique de l'arbre, avec 50 al une fois amélioré et 97 al avec ingénierie.",
-      "It has the best single jump in the tree, at 50 ly upgraded and 97 ly engineered."],
-    "Krait Phantom": ["Sa taille et ses performances sont bien équilibrées, et il est apprécié pour l'exobiologie. Il est plus spacieux que le Mandalay (190 t de soute au maximum contre 154), mais saute moins loin (76 al avec ingénierie).",
-      "Its size and performance are well balanced, and it is well liked for exobiology. It is roomier than the Mandalay (up to 190 t of cargo against 154) but jumps less far (76 ly engineered)."],
-    "Beluga Liner": ["Il a beaucoup de place, enchaîne de nombreux sauts entre deux pleins et peut emporter le Nomad grâce à son hangar à chasseurs. Sa portée reste moyenne (61 al avec ingénierie), son plein est lent et il lui faut de l'espace pour se poser.",
-      "It has plenty of room, makes many jumps between refuels and can carry the Nomad thanks to its fighter bay. Its range is average (61 ly engineered), refuelling is slow and it needs space to land."],
-    "Anaconda": ["Il saute très loin pour sa taille (80 al avec ingénierie) et peut emporter le Nomad. Il faut beaucoup l'ingénier pour en tirer le meilleur.",
-      "It has a very long jump for its size (80 ly engineered) and can carry the Nomad. It needs a lot of engineering to give its best."],
-    "Caspian Explorer": ["Pour les longues expéditions, c'est lui. Son FSD Mk II le fait sauter à 87 al avec ingénierie, le meilleur chiffre parmi les grands de cet arbre, et il peut emporter le Nomad.",
-      "This is the one for long expeditions. Its FSD Mk II takes it to 87 ly engineered, the best figure among the large ships here, and it can carry the Nomad."],
-    "Anaconda Mk II": ["Il a une énorme capacité, peut emporter le Nomad et saute à 45 al une fois amélioré. Avec ingénierie (81 al), il va méme un peu plus loin que l'Anaconda.",
-      "It has huge capacity, can carry the Nomad and jumps 45 ly upgraded. Once engineered (81 ly), it even goes a little farther than the Anaconda."],
+    "Hauler": ["Le meilleur départ pour explorer sans argent. Il ne paie pas de mine, mais il coûte presque rien et saute à 32 al amélioré, 60 al avec ingénierie. Parfait dans la Bulle et autour.",
+      "The best way to start exploring when you're broke. It doesn't look like much, but it costs next to nothing and jumps 32 ly upgraded, 60 ly engineered. Perfect in and around the Bubble."],
+    "Diamondback Scout": ["L'éclaireur qui encaisse mieux. Il saute à peu près comme le Hauler, avec des boucliers de base bien meilleurs (120 MJ contre 50) pour les atterrissages ratés.",
+      "The scout that takes a hit better. It jumps about like the Hauler, with far better base shields (120 MJ against 50) for those botched landings."],
+    "Dolphin": ["Il va vite et loin pour presque rien. Aussi à l'aise en petite sortie qu'en long voyage, avec 34 al amélioré et 70 al avec ingénierie.",
+      "Fast and far for very little money. It's as happy on a short hop as on a long trip, with 34 ly upgraded and 70 ly engineered."],
+    "Diamondback Explorer": ["Ton premier vrai vaisseau d'exploration. Il saute très loin pour son prix (41 al amélioré, 80 al avec ingénierie) et beaucoup de pilotes ne le quittent plus. Seul hic : la place à bord.",
+      "Your first real explorer. It jumps a long way for the price (41 ly upgraded, 80 ly engineered), and many pilots never leave it. The catch is internal space."],
+    "Imperial Courier": ["La fusée de l'exploration. Avec le plus gros boost de l'arbre (608 m/s), il se régale en exobiologie et dans les régions riches en étoiles. Pour la portée pure, regarde ailleurs.",
+      "The rocket of exploration. With the highest boost in the tree (608 m/s), it shines at exobiology and in star-dense regions. For pure range, look elsewhere."],
+    "Asp Scout": ["Le choix de l'agilité. Il tourne mieux que le Dolphin et saute presque aussi loin. Si seule la portée compte, prends le Dolphin, moins cher.",
+      "The agile choice. It turns better than the Dolphin and jumps about as far. If range is all you care about, take the cheaper Dolphin."],
+    "Asp Explorer": ["La vue du cockpit vaut le détour. Il a de grands emplacements internes et saute à 76 al avec ingénierie. Le Diamondback Explorer va tout de même plus loin pour moins cher.",
+      "The cockpit view alone is worth it. It has big internal slots and jumps 76 ly engineered. The Diamondback Explorer still goes farther for less."],
+    "Mandalay": ["Le roi du saut. Personne ne fait mieux dans l'arbre : 50 al amélioré, 97 al avec ingénierie. Son train d'atterrissage prend peu de place, tu te poses tout près de tes échantillons d'exobiologie.",
+      "The jump king. Nothing in the tree beats it: 50 ly upgraded, 97 ly engineered. Its small landing footprint lets you set down right next to your exobiology samples."],
+    "Krait Phantom": ["Le juste milieu parfait. Taille, performances et vue sont bien dosées, et son entrée sous le cockpit est un régal en exobiologie. Plus spacieux que le Mandalay (190 t contre 154), mais il saute moins loin (76 al avec ingénierie).",
+      "The sweet spot. Size, performance and view are well balanced, and the entrance under the cockpit is great for exobiology. It's roomier than the Mandalay (190 t against 154) but doesn't jump as far (76 ly engineered)."],
+    "Beluga Liner": ["Le paquebot de luxe qui part loin. Il enchaîne les sauts entre deux pleins et emporte le Nomad. Par contre, 61 al avec ingénierie, un plein lent et il faut un grand terrain pour se poser.",
+      "A luxury liner for the long haul. It strings together jumps between refuels and carries the Nomad. The price: 61 ly engineered, slow refuelling and a big patch of ground to land on."],
+    "Anaconda": ["Un géant qui saute comme un petit. 80 al avec ingénierie et le Nomad à bord. Il faut beaucoup l'ingénier, et ses atterrissages sur les planètes à forte gravité demandent de la prudence.",
+      "A giant that jumps like a small ship. 80 ly engineered with the Nomad aboard. It needs a lot of engineering, and high-gravity landings call for care."],
+    "Caspian Explorer": ["Le vaisseau des grandes expéditions. Son FSD Mk II multiplie la portée par 6 sur une étoile à neutrons. Il saute à 87 al avec ingénierie, le meilleur chiffre parmi les grands de l'arbre, et il emporte le Nomad.",
+      "The ship for grand expeditions. Its Mk II FSD multiplies range by 6 off a neutron star. It jumps 87 ly engineered, the best among the large ships here, and carries the Nomad."],
+    "Anaconda Mk II": ["Toute la maison part avec toi. Capacité énorme, Nomad à bord, 45 al amélioré. Avec ingénierie (81 al), elle dépasse même de peu l'Anaconda.",
+      "Bring the whole house with you. Huge capacity, the Nomad aboard and 45 ly upgraded. Engineered (81 ly), it even edges past the Anaconda."],
   },
   transport: {
     "Sidewinder": ["Le point faible, c'est qu'il est NUL en tout. Le point fort c'est qu'il est nul en TOUT.",
       "The weak point is that it is BAD at everything. The strong point is that it is bad at EVERYTHING."],
-    "Adder": ["Après le Sidewinder, c'est ta première soute plus grande, avec jusqu'à 30 t pour un prix minuscule.",
-      "After the Sidewinder, it is your first bigger hold, with up to 30 t for a tiny price."],
-    "Cobra Mk III": ["Il fait plus que doubler la soute de l'Adder (64 t au maximum) et reste rapide, avec 464 m/s en boost.",
-      "It more than doubles the Adder's hold (up to 64 t) and stays fast, with a 464 m/s boost."],
-    "Type-6 Transporter": ["C'est le premier vrai cargo de l'arbre. Il prend jusqu'à 114 t pour environ un million de crédits.",
-      "It is the first real freighter in the tree. It holds up to 114 t for about one million credits."],
-    "Dolphin": ["Il permet de débuter dans le transport de passagers, avec jusqu'à 42 places pour un petit prix.",
-      "It gets you started in passenger transport, with up to 42 seats for a low price."],
-    "Keelback": ["Ce cargo a un hangar à chasseurs. Il emporte un peu moins que le Type-6 (98 t contre 114), mais il a de meilleurs boucliers de base.",
-      "This freighter has a fighter bay. It carries a bit less than the Type-6 (98 t against 114), but has better base shields."],
-    "Type-7 Transporter": ["La capacité fait un gros bond, jusqu'à 310 t, mais il lui faut une grande plateforme.",
-      "Capacity jumps to 310 t, but it needs a large pad."],
-    "Type-8 Transporter": ["Il prend jusqu'à 406 t et reste un vaisseau moyen. Prends-le pour les plateformes moyennes, là où les grands cargos ne peuvent pas se poser.",
-      "It holds up to 406 t and is still a medium ship. Pick it for medium pads, where large freighters cannot land."],
-    "Orca": ["Ce paquebot rapide emmène jusqu'à 96 passagers et monte à 441 m/s en boost.",
-      "This fast liner carries up to 96 passengers and boosts to 441 m/s."],
-    "Lynx Highliner": ["Avec les cabines Mk II, il emmène jusqu'à 225 passagers, le maximum de l'arbre, et reste un vaisseau moyen.",
-      "With Mk II cabins, it carries up to 225 passengers, the most in the tree, and is still a medium ship."],
-    "Type-9 Heavy": ["Ce gros porteur prend jusqu'à 790 t, mais il est lent, saute peu et se défend mal. Il convient aux trajets courts, par exemple entre un Fleet Carrier et une station.",
-      "This heavy hauler takes up to 790 t, but it is slow, jumps poorly and has weak defences. It suits short runs, such as between a Fleet Carrier and a station."],
-    "Beluga Liner": ["Ce grand paquebot emmène jusqu'à 184 passagers et a de bons boucliers de base et un hangar à chasseurs. Le Lynx Highliner offre plus de places.",
-      "This large liner carries up to 184 passengers and has good base shields and a fighter bay. The Lynx Highliner has more seats."],
-    "Panther Clipper Mk II": ["Il a de loin la plus grande soute de l'arbre (jusqu'à 1238 t), et elle est déjà énorme sans ingénierie. En échange, il saute peu et se défend mal.",
-      "It has by far the biggest hold in the tree (up to 1238 t), and it is already huge unengineered. In return, it jumps poorly and has weak defences."],
-    "Anaconda Mk II": ["Il emporte moins que le Panther Clipper Mk II (750 t au maximum), mais son saut indicatif est plus de deux fois plus long (50 al contre 23). Il convient aux longues routes.",
-      "It carries less than the Panther Clipper Mk II (up to 750 t), but its indicative jump is more than twice as long (50 ly against 23). It suits long routes."],
+    "Adder": ["Ta première vraie marge de manœuvre. Jusqu'à 30 t de soute pour un prix minuscule, de quoi vite quitter le Sidewinder.",
+      "Your first bit of breathing room. Up to 30 t of cargo for a tiny price, your quick way out of the Sidewinder."],
+    "Cobra Mk III": ["Plus de soute, et toujours rapide. Il prend jusqu'à 64 t, plus du double de l'Adder, et file à 464 m/s en boost.",
+      "More cargo, still quick. It holds up to 64 t, more than double the Adder, and boosts to 464 m/s."],
+    "Type-6 Transporter": ["Là, tu deviens marchand. Le premier vrai cargo de l'arbre : jusqu'à 114 t pour environ un million de crédits.",
+      "This is where you become a trader. The first real freighter in the tree holds up to 114 t for about a million credits."],
+    "Dolphin": ["Ta porte d'entrée vers les passagers. Jusqu'à 42 places pour un petit prix.",
+      "Your way into passenger runs. Up to 42 seats for a low price."],
+    "Keelback": ["Le cargo qui ne se laisse pas faire. Il a un hangar à chasseurs et de meilleurs boucliers de base que le Type-6, contre un peu de soute (98 t contre 114).",
+      "The freighter that fights back. It has a fighter bay and better base shields than the Type-6, for a bit less cargo (98 t against 114)."],
+    "Type-7 Transporter": ["Le grand saut en capacité. Jusqu'à 310 t d'un coup. Attention, il lui faut une grande plateforme.",
+      "A huge step up in capacity. Up to 310 t in one go. Be warned, it needs a large pad."],
+    "Type-8 Transporter": ["La référence sur plateforme moyenne. Jusqu'à 406 t là où les gros cargos ne peuvent pas se poser. Idéal entre un avant-poste et un Fleet Carrier.",
+      "The benchmark on medium pads. Up to 406 t where the big freighters can't land. Ideal between an outpost and a Fleet Carrier."],
+    "Orca": ["Les passagers voyagent vite. Jusqu'à 96 places et 441 m/s en boost.",
+      "Passengers travel fast. Up to 96 seats and a 441 m/s boost."],
+    "Lynx Highliner": ["Le champion des passagers. Avec les cabines Mk II, jusqu'à 225 places, le record de l'arbre, sur un vaisseau qui reste moyen.",
+      "The passenger champion. With Mk II cabins it takes up to 225 people, the most in the tree, and it's still a medium ship."],
+    "Type-9 Heavy": ["Une énorme soute, et rien d'autre. Jusqu'à 790 t sans aucun grade à débloquer, mais il est lent, saute peu et se défend mal. Garde-le pour les allers-retours courts entre Fleet Carrier et station.",
+      "A massive hold and not much else. Up to 790 t with no rank to unlock, but it's slow, barely jumps and can't defend itself. Keep it for short runs between a Fleet Carrier and a station."],
+    "Beluga Liner": ["La croisière grand standing. Jusqu'à 184 passagers, de bons boucliers de base et un hangar à chasseurs. Pour le nombre de places, le Lynx Highliner fait mieux.",
+      "Cruising in style. Up to 184 passengers, good base shields and a fighter bay. For sheer seat count, the Lynx Highliner does better."],
+    "Panther Clipper Mk II": ["Le monstre du transport. Aucune soute de l'arbre n'approche la sienne (jusqu'à 1238 t), et elle est déjà énorme sans ingénierie. En échange, il saute peu et se défend mal.",
+      "The hauling monster. No hold in the tree comes close (up to 1238 t), and it's already enormous without engineering. In exchange, it barely jumps and defends itself poorly."],
+    "Anaconda Mk II": ["Le gros porteur des longues routes. Moins de soute que le Panther Clipper Mk II (750 t max), mais un saut indicatif plus de deux fois plus long (50 al contre 23).",
+      "The heavy hauler for long routes. It carries less than the Panther Clipper Mk II (750 t max), but its indicative jump is more than twice as long (50 ly against 23)."],
   },
   mining: {
     "Sidewinder": ["Le point faible, c'est qu'il est NUL en tout. Le point fort c'est qu'il est nul en TOUT.",
       "The weak point is that it is BAD at everything. The strong point is that it is bad at EVERYTHING."],
-    "Asp Explorer": ["C'est un moyen abordable de débuter au laser, avec jusqu'à 130 t de soute. Face aux pirates, mieux vaut fuir. Quelques sorties suffisent ensuite pour viser le Python.",
-      "It is an affordable way to start laser mining, with up to 130 t of cargo. Run from pirates. A few trips are then enough to aim for the Python."],
-    "Imperial Clipper": ["Spécialiste du core mining, il est plus rapide que le Python. Comme il lui faut une grande plateforme, il convient bien pour décharger sur un Fleet Carrier. Il demande le grade impérial de Baron.",
-      "A core mining specialist, it is faster than the Python. Since it needs a large pad, it works well for unloading on a Fleet Carrier. It requires the Imperial rank of Baron."],
-    "Python": ["C'est la suite logique de l'Asp. Il survit à un pirate de passage, fait du laser comme du core et se pose sur les plateformes moyennes. En core, il suffit déjà sans ingénierie, mais son saut est son point faible.",
-      "It is the natural step up from the Asp. It survives the odd pirate, does both laser and core mining and fits medium pads. For core mining it is enough even unengineered, but jump range is its weak point."],
-    "Type-11 Prospector": ["Il est conçu pour le minage et couvre le laser, le core et les missiles de subsurface. C'est la référence de cette catégorie.",
-      "It is built for mining and covers laser, core and sub-surface missiles. It is the benchmark of this category."],
-    "Anaconda": ["Ce grand mineur au laser demande beaucoup de crédits. Il prend jusqu'à 470 t de soute et, même sans ingénierie, il tient tête aux pirates débutants.",
-      "This large laser miner takes a lot of credits. It holds up to 470 t of cargo and, even unengineered, it can handle beginner pirates."],
-    "Imperial Cutter": ["C'est un des meilleurs mineurs au laser, avec la plus grande soute de l'arbre (794 t au maximum). Il met du temps à freiner et demande le grade impérial de Duke.",
-      "It is one of the best laser miners, with the biggest hold in the tree (up to 794 t). It takes a while to slow down and requires the Imperial rank of Duke."],
-    "Anaconda Mk II": ["Sa soute est presque aussi grande que celle du Cutter (750 t au maximum) et son saut indicatif est deux fois plus long (50 al contre 25). Tu rejoins plus facilement les bons spots et les bons marchés.",
-      "Its hold is almost as big as the Cutter's (up to 750 t) and its indicative jump is twice as long (50 ly against 25). Good hotspots and good markets are easier to reach."],
+    "Asp Explorer": ["Le bon premier mineur au laser. Jusqu'à 130 t de soute. Tu vois un pirate ? Tu fuis. Quelques sorties paient ensuite le Python.",
+      "A great first laser miner. Up to 130 t of cargo. See a pirate? Run. A few trips then pay for a Python."],
+    "Imperial Clipper": ["Le spécialiste du core mining avec un Fleet Carrier. Plus rapide que le Python, il décharge très bien sur un carrier. Il lui faut une grande plateforme et le grade impérial de Baron.",
+      "The core mining specialist for Fleet Carrier work. It's faster than the Python and ideal for unloading to a carrier. It needs a large pad and the Imperial rank of Baron."],
+    "Python": ["Le mineur qui fait vraiment le travail. La suite logique de l'Asp : laser ou core, plateformes moyennes, et il survit à un pirate si tu ne cherches pas la bagarre. Son point faible, c'est le saut.",
+      "The miner that really gets the job done. It's the natural step up from the Asp: laser or core, medium pads, and it survives a pirate if you don't pick a fight. Its weak point is jump range."],
+    "Type-11 Prospector": ["Le sommet du minage. Dès que tu peux te le payer, prends-le : laser, core et missiles de subsurface dans le même montage, sans rien changer.",
+      "The pinnacle of mining. As soon as you can afford it, get it: laser, core and sub-surface missiles in one build, with no refit."],
+    "Anaconda": ["Le gros investissement du laser. Il coûte cher, mais prend jusqu'à 470 t et, même sans ingénierie, il tient tête aux pirates débutants.",
+      "The big laser mining investment. It's expensive, but it holds up to 470 t and, even unengineered, it can face beginner pirates."],
+    "Imperial Cutter": ["La soute sans fond du minage. Aucune ici n'est plus grande (jusqu'à 794 t), et c'est un excellent choix en RES. Il freine mal et demande le grade impérial de Duke.",
+      "Mining's bottomless hold. None here is bigger (up to 794 t), and it's an excellent pick for RES sites. It brakes badly and requires the Imperial rank of Duke."],
+    "Anaconda Mk II": ["Presque un Cutter, qui voyage. Soute proche (750 t max) et saut indicatif deux fois plus long (50 al contre 25) : les bons spots et les bons marchés sont plus faciles à rejoindre.",
+      "Nearly a Cutter, and it travels. A similar hold (750 t max) and twice the indicative jump (50 ly against 25) make good hotspots and good markets easier to reach."],
   },
   combat: {
     "Sidewinder": ["Le point faible, c'est qu'il est NUL en tout. Le point fort c'est qu'il est nul en TOUT.",
       "The weak point is that it is BAD at everything. The strong point is that it is bad at EVERYTHING."],
-    "Eagle": ["Il est très agile et presque gratuit, parfait pour apprendre le combat rapproché.",
-      "It is very agile and almost free, great for learning close combat."],
-    "Viper Mk III": ["Il a deux points d'ancrage moyens et le boost le plus élevé de l'arbre (640 m/s), pratique pour rattraper une cible ou décrocher.",
-      "It has two medium hardpoints and the highest boost in the tree (640 m/s), handy for catching a target or breaking off."],
-    "Cobra Mk V": ["Il a l'agilité la plus élevée de l'arbre, avec trois points d'ancrage moyens et deux petits.",
-      "It has the highest agility in the tree, with three medium and two small hardpoints."],
-    "Vulture": ["Solide et agile, il porte deux grands points d'ancrage. Il convient bien à la chasse aux primes et à l'apprentissage du vol sans assistance (FA-off). Son générateur le limite.",
-      "Tough and agile, it carries two large hardpoints. It works well for bounty hunting and for learning flight assist off. Its power plant holds it back."],
-    "Kestrel Mk II": ["Ce petit vaisseau très agile porte trois grands points d'ancrage. Avec un montage agressif, il faut surveiller le distributeur.",
-      "This very agile small ship carries three large hardpoints. With an aggressive build, watch the power distributor."],
-    "Alliance Chieftain": ["Rapide et agile pour un vaisseau moyen, il est fait pour le duel. Il a deux grands points d'ancrage, un moyen et trois petits.",
-      "Fast and agile for a medium ship, it is made for dogfights. It has two large, one medium and three small hardpoints."],
-    "Krait Mk II": ["Il est excellent pour apprendre le combat, grâce à de bons dégâts, de la vitesse et un distributeur tolérant. Il a trois grands points d'ancrage, deux moyens et un hangar à chasseurs.",
-      "It is great for learning combat, thanks to good damage, good speed and a forgiving power distributor. It has three large and two medium hardpoints plus a fighter bay."],
-    "Fer-de-Lance": ["Il est fait avant tout pour se battre et a une solide réputation en JcJ. Il a un très gros point d'ancrage, quatre moyens et de bons boucliers. Les armes fixes y demandent de l'entraînement.",
-      "It is built first for fighting and has a strong PvP reputation. It has one huge and four medium hardpoints with good shields. Fixed weapons on it take practice."],
-    "Python Mk II": ["Ce vaisseau moyen et agile a quatre grands points d'ancrage et deux moyens. Il frappe très fort avec des armes fixes, mais son générateur et son distributeur sont ses points faibles.",
-      "This agile medium ship has four large and two medium hardpoints. It hits very hard with fixed weapons, but its power plant and distributor are the weak points."],
-    "Corsair": ["Il a trois grands points d'ancrage, trois moyens et beaucoup d'emplacements internes. Prends-le à la place du Python Mk II si tu veux plus de place.",
-      "It has three large and three medium hardpoints and plenty of internal slots. Take it over the Python Mk II if you want more room."],
-    "Anaconda": ["Ce grand vaisseau ne demande aucun grade militaire. Il fait de bons dégâts, survit bien, porte huit points d'ancrage et a un hangar à chasseurs. Il est lourd à manœuvrer.",
-      "This large ship needs no navy rank. It deals good damage, survives well, has eight hardpoints and a fighter bay. It is sluggish."],
-    "Federal Corvette": ["C'est l'un des vaisseaux les plus faciles en PvE, très résistant et lourdement armé. Il est le seul de l'arbre à avoir deux très gros points d'ancrage. Il tourne lentement et demande un grade fédéral.",
-      "It is one of the easiest ships for PvE, very tough and heavily armed. It is the only one in the tree with two huge hardpoints. It turns slowly and requires a Federal rank."],
-    "Imperial Cutter": ["C'est un excellent choix pour les RES dangereux, avec les plus gros boucliers de base de l'arbre (600 MJ). Il dérive, manœuvre mal et demande le grade impérial de Duke.",
-      "It is an excellent choice for Hazardous RES, with the strongest base shields in the tree (600 MJ). It drifts, handles poorly and requires the Imperial rank of Duke."],
-    "Anaconda Mk II": ["Il a quatre grands points d'ancrage, un très gros, deux petits et un hangar à chasseurs. Son saut indicatif de 50 al aide à changer de terrain de chasse.",
-      "It has four large, one huge and two small hardpoints plus a fighter bay. Its 50 ly indicative jump helps you move between hunting grounds."],
+    "Eagle": ["La meilleure école du dogfight. Très agile et presque gratuit, parfait pour apprendre le combat rapproché.",
+      "The best dogfighting school. Very agile and almost free, perfect for learning close combat."],
+    "Viper Mk III": ["Il choisit quand le combat commence et finit. Avec le plus gros boost de l'arbre (640 m/s) et deux points d'ancrage moyens, tu rattrapes ta cible ou tu décroches.",
+      "It decides when the fight starts and ends. With the highest boost in the tree (640 m/s) and two medium hardpoints, you can run a target down or break off."],
+    "Cobra Mk V": ["Le plus agile de tous. Aucun vaisseau de l'arbre ne manœuvre mieux, avec trois points d'ancrage moyens et deux petits.",
+      "The most agile of the lot. Nothing in the tree handles better, and it has three medium and two small hardpoints."],
+    "Vulture": ["Petit, teigneux, redoutable. Solide, agile, deux grands points d'ancrage : excellent en chasse aux primes et pour apprendre le FA-off. Les gros vaisseaux ont du mal à le suivre. Surveille son générateur, trop juste.",
+      "Small, nasty and dangerous. Tough and agile with two large hardpoints, it's great for bounty hunting and learning flight assist off. Large ships struggle to keep up. Watch its tight power plant."],
+    "Kestrel Mk II": ["Une boule de nerfs. Très agile, trois grands points d'ancrage. Un montage agressif met le distributeur à rude épreuve.",
+      "A ball of nerves. Very agile with three large hardpoints. An aggressive build really strains the power distributor."],
+    "Alliance Chieftain": ["Le bagarreur du corps à corps. Rapide, très agile pour un moyen, avec deux grands points d'ancrage, un moyen et trois petits. Tue vite et évite de te faire encercler.",
+      "The close-range brawler. Fast and very agile for a medium, with two large, one medium and three small hardpoints. Kill fast and don't get surrounded."],
+    "Krait Mk II": ["La meilleure école du combat sérieux. De bons dégâts, de la vitesse, un distributeur qui pardonne, trois grands points d'ancrage, deux moyens et un chasseur pour t'épauler.",
+      "The best school for serious combat. Good damage, good speed, a forgiving distributor, three large and two medium hardpoints, and a fighter to back you up."],
+    "Fer-de-Lance": ["La référence du JcJ. Un très gros point d'ancrage, quatre moyens et de bons boucliers. Il dérive et les armes fixes demandent de l'entraînement, mais quel plaisir une fois maîtrisé.",
+      "The PvP benchmark. One huge and four medium hardpoints with good shields. It drifts and fixed weapons take practice, but it's a blast once you master it."],
+    "Python Mk II": ["Une machine à pulvériser. Agile, quatre grands points d'ancrage et deux moyens . Bien ingénié en armes fixes, il efface la plupart des PNJ en quelques salves. Générateur et distributeur sont ses freins.",
+      "A shredding machine. Agile, with four large and two medium hardpoints, and once well engineered with fixed weapons it wipes out most NPCs in a few volleys. The power plant and distributor hold it back."],
+    "Corsair": ["Le combattant qui a de la place. Trois grands points d'ancrage, trois moyens et beaucoup d'emplacements internes. Prends-le à la place du Python Mk II si la place compte pour toi.",
+      "The fighter with room to spare. Three large and three medium hardpoints and plenty of internal slots. Take it over the Python Mk II if space matters to you."],
+    "Anaconda": ["La forteresse sans grade à débloquer. Huit points d'ancrage, un hangar à chasseurs, de gros dégâts et une très bonne survie. Face aux PNJ faibles, tu n'auras aucun souci. Le plus dur est de pointer tes armes sur la cible.",
+      "A fortress with no rank to unlock. Eight hardpoints, a fighter bay, heavy damage and great survivability. Low-skill NPCs are no trouble. The hard part is pointing your guns at them."],
+    "Federal Corvette": ["Le patron du PvE. Une fois ingénié, il est quasiment imbattable face aux PNJ, et c'est le seul de l'arbre avec deux très gros points d'ancrage. Il tourne lentement et demande un grade fédéral.",
+      "The boss of PvE. Once engineered it's all but unbeatable against NPCs, and it's the only ship in the tree with two huge hardpoints. It turns slowly and requires a Federal rank."],
+    "Imperial Cutter": ["Un bouclier qui vole. Les plus gros boucliers de base de l'arbre (600 MJ), excellent en RES dangereux. Il dérive, manœuvre mal et demande le grade impérial de Duke.",
+      "A flying shield. It has the strongest base shields in the tree (600 MJ) and is excellent in Hazardous RES. It drifts, handles poorly and requires the Imperial rank of Duke."],
+    "Anaconda Mk II": ["La puissance de feu qui voyage. Quatre grands points d'ancrage, un très gros, deux petits et un hangar à chasseurs. Ses 50 al de saut indicatif t'emmènent vite d'un terrain de chasse à l'autre.",
+      "Firepower that travels. Four large, one huge and two small hardpoints plus a fighter bay. Its 50 ly indicative jump gets you from one hunting ground to the next quickly."],
   },
 };
 
@@ -1951,9 +1966,14 @@ const WHY_HERE = {
 function whyHere(ship){
   const current = WHY_HERE[activeRole]?.[ship.name];
   const tabs = current ? [activeRole] : ship.roles.filter(key => WHY_HERE[key]?.[ship.name]);
-  return tabs.map(key => `<div class="dp-why">
-    <p>${L(...WHY_HERE[key][ship.name])}</p>
-  </div>`).join('');
+  return tabs.map(key => {
+    // la première phrase sert d'accroche, le reste suit en dessous
+    const [lead, ...rest] = L(...WHY_HERE[key][ship.name]).split(/(?<=[.!?])\s+/);
+    return `<div class="dp-why">
+    <strong>${lead}</strong>
+    <p>${rest.join(' ')}</p>
+  </div>`;
+  }).join('');
 }
 
 function openDetail(s, color, origin){
@@ -1965,6 +1985,8 @@ function openDetail(s, color, origin){
   const rows = [
     ...(approxBuild(s, activeRole) ? [[L('Full build (environ)', 'Full build (approx.)'), approxBuild(s, activeRole)]] : []),
     ...(explo ? [['Nomad', canCarryNomad(s) ? L('Oui', 'Yes') : L('Non', 'No')]] : []),
+    ...(activeRole === 'mining' ? [['Rhino', canCarryRhino(s) ? L('Oui', 'Yes') : L('Non', 'No')]] : []),
+    ...(activeRole === 'mining' ? [['Mining Volley Repeater', REPEATERS[s.name] ? 'x' + REPEATERS[s.name] : L('Non', 'No')]] : []),
     ...(total ? [
       [L('Vaisseau seul', 'Ship only'), fmtCR(basePrice)],
     ] : []),
@@ -1995,8 +2017,8 @@ function openDetail(s, color, origin){
     <button type="button" class="dp-share" id="dp-share">${L('Copier le lien de ce vaisseau', 'Copy link to this ship')}</button>
     ${SHIP_SHAPES[s.name] ? `<div class="dp-blueprint">${shipShape(s.name, 'dp-shape')}</div>` : ''}
     ${reasons.map(reason => `<div class="dp-rec">★ ${tr(reason)}</div>`).join('')}
-    ${rows.map(entry => detailRow(s, entry)).join('')}
     ${whyHere(s)}
+    ${rows.map(entry => detailRow(s, entry)).join('')}
     ${notes.map(([cssClass, text]) => `<p class="dp-note ${cssClass}">${text}</p>`).join('')}`;
   $('detail-panel').style.setProperty('--gauge', color);
   $('detail-panel').classList.add('open');
@@ -2067,8 +2089,8 @@ const CATEGORY_TIPS = {
       text: ['Allège ton montage. Chaque tonne en moins te fait sauter plus loin.',
         'Keep your build light. Every tonne you save adds range.']},
     {icon: 'hangar', title: ['Nomad', 'Nomad'],
-      text: ["Pour emporter le Nomad, prends un vaisseau avec un hangar à chasseurs. Il porte l'étiquette NOMAD sur sa carte.",
-        'To carry the Nomad, pick a ship with a fighter bay. It has the NOMAD tag on its card.']},
+      text: ["Le Nomad sert surtout à l'exobiologie : ton vaisseau reste au-dessus de la planète et tu descends avec le Nomad près des organismes difficiles d'accès. Pour l'emporter, prends un vaisseau avec un hangar à chasseurs. Il porte l'étiquette NOMAD sur sa carte.",
+        'The Nomad is mainly for exobiology: your ship stays above the planet and you take the Nomad down to hard-to-reach organics. To carry it, pick a ship with a fighter bay. It has the NOMAD tag on its card.']},
   ],
   transport: [
     {icon: 'cargo', title: ['Soute et cabines', 'Cargo racks and cabins'],
@@ -2406,7 +2428,7 @@ function applyStaticTexts(){
     'Unofficial, non-commercial fan site. Stats are indicative only.');
   $('price-base').textContent = L('Vaisseau seul', 'Ship only');
   $('price-fitted').textContent = L('Vaisseau + modules', 'Ship + modules');
-  $('price-locked').textContent = L('J’ai la flemme de faire tous ces calculs', 'im not doing all that math');
+  $('price-locked').textContent = L('trop de possibilités, impossible à calculer', 'too many possibilities, can\'t calculate');
   $('price-switch').setAttribute('aria-label', L('Prix avec les modules', 'Price including modules'));
   updateSoundButton();
   $('ship-filter').setAttribute('aria-label', L('Filtres', 'Filters'));
