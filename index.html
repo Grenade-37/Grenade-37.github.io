@@ -141,13 +141,15 @@
   .sound-toggle svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
   .sound-toggle .sound-cross, .sound-toggle[aria-pressed="false"] .sound-waves{display:none;}
   .sound-toggle[aria-pressed="false"] .sound-cross{display:inline;}
-  .lang-switch{display:flex; gap:10px;}
+  .lang-switch{display:flex; gap:3px; padding:3px; border:1px solid var(--line-strong); border-radius:8px; background:var(--panel);}
   .lang-switch button{
-    padding:3px 0 2px; border:none; border-bottom:1px solid transparent;
-    background:none; color:var(--ink-faint); font:inherit; font-size:11px; cursor:pointer;
+    display:flex; align-items:center; gap:7px; padding:6px 10px; border:1px solid transparent; border-radius:5px;
+    background:none; color:var(--ink-dim); font:inherit; font-size:13px; font-weight:600; cursor:pointer;
   }
-  .lang-switch button:hover{color:var(--ink);}
-  .lang-switch button[aria-pressed="true"]{color:var(--ink); border-bottom-color:var(--amber);}
+  .lang-switch button:hover{color:var(--ink); background:rgba(255,255,255,.07);}
+  .lang-switch button[aria-pressed="true"]{color:#fff; border-color:var(--amber); background:rgba(255,159,28,.18);}
+  .lang-switch svg{width:24px; height:16px; border-radius:2px; display:block; opacity:.6;}
+  .lang-switch button[aria-pressed="true"] svg, .lang-switch button:hover svg{opacity:1;}
   .legend-keys span{display:inline-flex; align-items:center; gap:6px;}
   /* choix du prix, en haut à droite de l'arbre : même langage que le choix de la
      langue, avec un curseur qui rebondit en arrivant */
@@ -594,10 +596,10 @@
       </button>
       <div class="lang-switch" id="lang-switch" role="group" aria-label="Langue / Language">
         <button type="button" data-lang="en" lang="en" title="English">
-          EN
+          <svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3.5" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>EN
         </button>
         <button type="button" data-lang="fr" lang="fr" title="Français">
-          FR
+          <svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#fff" d="M0 0h3v2H0z"/><path fill="#0055a4" d="M0 0h1v2H0z"/><path fill="#ef4135" d="M2 0h1v2H2z"/></svg>FR
         </button>
       </div>
       </div>
