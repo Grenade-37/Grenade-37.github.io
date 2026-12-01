@@ -1025,11 +1025,14 @@ const buildCost = (ship, roleKey) => {
   if(isPassengerBuild(ship, roleKey)) return ship.passengerCost;
   return hasFittedPrices(roleKey) ? ship[FITTED_FIELD[roleKey]] : 0;
 };
-// ordre de grandeur d'un vaisseau équipé, arrondi à deux chiffres significatifs
+// prix d'un build : toujours un ordre de grandeur (deux chiffres significatifs), marqué ~
+const fmtBuild = total => '~' + fmtCR(Number(total.toPrecision(2)));
 const approxBuild = (ship, roleKey) => {
   const total = buildCost(ship, roleKey);
-  return total ? '≈ ' + fmtCR(Number(total.toPrecision(2))) : '';
+  return total ? fmtBuild(total) : '';
 };
+// prix affiché sur une carte : baseCost n'existe que si le prix est celui d'un build
+const shownPrice = ship => ship.baseCost ? fmtBuild(ship.cost) : fmtCR(ship.cost);
 const withTabPrice = (ship, roleKey) => {
   const total = buildCost(ship, roleKey);
   return priceMode === 'fitted' && total ? {...ship, cost: total, baseCost: ship.cost} : ship;
@@ -1204,7 +1207,7 @@ function createCard(s, {x, y, color, statMode, recommendedReason}){
     + (recommendedReason ? ' recommended' : '');
   node.tabIndex = 0;
   node.setAttribute('role', 'button');
-  node.setAttribute('aria-label', `${s.name}, ${fmtCR(s.cost)}${recommendedReason ? L(', recommandé', ', recommended') : ''}`);
+  node.setAttribute('aria-label', `${s.name}, ${shownPrice(s)}${recommendedReason ? L(', recommandé', ', recommended') : ''}`);
   node.style.setProperty('--node-color', color);
   node.style.left = x + 'px';
   node.style.top = y + 'px';
@@ -1223,7 +1226,7 @@ function createCard(s, {x, y, color, statMode, recommendedReason}){
       <div class="icon-slot">${escapeHTML(s.size.charAt(0).toUpperCase() || '?')}</div>
       <div class="info">
         <div class="name">${escapeHTML(s.name)}</div>
-        <div class="price">${fmtCR(s.cost)}${unsureTag(s.name)}</div>
+        <div class="price">${shownPrice(s)}${unsureTag(s.name)}</div>
       </div>
     </div>
     ${(CARD_BODIES[statMode] || CARD_BODIES.default)(s)}
@@ -2013,7 +2016,7 @@ function openDetail(s, color, origin){
 
   $('dp-content').innerHTML = `
     <h2>${escapeHTML(s.name)}</h2>
-    <div class="dp-price" style="color:${color}">${fmtCR(price)}${unsureTag(s.name)}</div>
+    <div class="dp-price" style="color:${color}">${price === total ? fmtBuild(price) : fmtCR(price)}${unsureTag(s.name)}</div>
     <button type="button" class="dp-share" id="dp-share">${L('Copier le lien de ce vaisseau', 'Copy link to this ship')}</button>
     ${SHIP_SHAPES[s.name] ? `<div class="dp-blueprint">${shipShape(s.name, 'dp-shape')}</div>` : ''}
     ${reasons.map(reason => `<div class="dp-rec">★ ${tr(reason)}</div>`).join('')}
