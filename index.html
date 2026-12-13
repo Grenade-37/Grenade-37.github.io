@@ -702,6 +702,7 @@ Caspian Explorer,201700337,exploration,large,434,182,45.6,242,334,825,500,0,6,1,
 Cobra Mk III,349718,transport;multirole,small,64,30,26.4,325,464,180,80,2,2,0,0,,150,1x3|2x3|4x3,4,4,,,,,,2413566,48,,,,,,
 Cobra Mk IV,764720,none,small,92,44,23.3,228,342,210,120,3,2,0,0,,130,1x3|2x2|3x2|4x4,4,4,,,,,,,,,,,,,
 Cobra Mk V,1993861,combat,small,110,54,30.6,338,478,150,160,2,3,0,0,gold,201,1x2|2x1|3x3|4x3|5x1,4,4,,,,,,,,,13884630,,,,
+Copperhead,73246730,multirole,medium,294,98,34.0,277,410,280,281,0,4,2,0,gold,142,1x1|2x1|4x2|5x4|6x2,5,5,,,,,,,,,,,,,
 Corsair,79291731,combat;multirole,medium,318,158,35.4,325,412,265,235,0,3,3,0,gold,116,1x2|2x1|3x1|4x1|5x3|6x3,5,5,,,,,,,,,270893952,,,,
 Diamondback Explorer,1894760,exploration,small,60,28,37.7,284,371,260,150,0,2,1,0,,138,1x3|2x2|3x2|4x2,5,5,41.19,80.49,8423809,10264320,45.17,,,,,,,4C,
 Diamondback Scout,564329,exploration,small,32,14,28.0,325,441,170,120,2,2,0,0,,157,1x3|2x1|3x3,4,4,30.61,60.78,2841786,4082400,32.69,,,,,,,3C,
@@ -818,11 +819,11 @@ const SUBGAMEPLAY = {
 // Affiché sur la page d'accueil. À changer à chaque nouveau vaisseau ajouté au site.
 // Prix pas encore confirmés en jeu : la carte et la fiche le signalent.
 // Retirer le nom dès que le prix en crédits est vérifié au chantier naval.
-const UNCONFIRMED_PRICES = new Set(['Anaconda Mk II']);
+const UNCONFIRMED_PRICES = new Set(['Anaconda Mk II', 'Copperhead']);
 const unsureTag = name => UNCONFIRMED_PRICES.has(name)
   ? ` <small class="price-unsure" title="${L('Prix pas encore confirmé en jeu', 'Price not yet confirmed in game')}">${L('à confirmer', 'unconfirmed')}</small>`
   : '';
-const LATEST_SHIP = 'Anaconda Mk II';
+const LATEST_SHIP = 'Copperhead';
 
 // Vaisseaux recommandés (étoile et raison sur la carte).
 // Clé : catégorie ou branche, puis nom du vaisseau.
@@ -854,6 +855,7 @@ const ROLE_HINTS = {
   "Krait Mk II": ["transport","mining"],
   "Python": ["combat","transport"],
   "Corsair": ["transport","mining"],
+  "Copperhead": ["transport","combat"],
   "Anaconda": ["combat","transport"],
   "Imperial Cutter": ["combat","transport"],
 };
@@ -1846,6 +1848,8 @@ const WHY_HERE = {
       "A medium ship that can really fight. With three large hardpoints, a fighter bay and up to 230 t of cargo, you can switch jobs whenever you like."],
     "Python": ["Le passe-partout des plateformes moyennes. Jusqu'à 294 t de soute et trois grands points d'ancrage, dans un vaisseau qui se pose encore aux avant-postes.",
       "The go-anywhere medium. Up to 294 t of cargo and three large hardpoints, in a ship that still lands at outposts."],
+    "Copperhead": ["Le contrebandier. Jusqu'à 294 t de soute, deux grands et quatre moyens points d'ancrage, et un boost qui part très vite. Son neutraliseur de scan de manifeste peut faire passer ta soute pour vide, et en mode silencieux il garde la moitié de son bouclier.",
+      "The smuggler. Up to 294 t of cargo, two large and four medium hardpoints, and a boost that kicks hard. Its Manifest Scan Neutraliser can make your hold look empty to scans, and it keeps half its shields during silent running."],
     "Corsair": ["Le meilleur choix en taille moyenne. Dans cet arbre, aucun moyen n'a plus de soute (318 t) ni un meilleur saut indicatif (35 al), et il garde trois grands points d'ancrage.",
       "The best pick in medium size. No medium ship in this tree has a bigger hold (318 t) or a better indicative jump (35 ly), and it still has three large hardpoints."],
     "Anaconda": ["Le premier géant à tout faire. Jusqu'à 470 t de soute, un très gros point d'ancrage et 39 al de saut indicatif.",
