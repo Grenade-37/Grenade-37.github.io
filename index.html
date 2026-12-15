@@ -116,12 +116,6 @@
   .reliability-steps i{width:16px; height:9px; transform:skewX(-18deg); background:rgba(255,255,255,0.1);}
   .reliability-steps i.on{background:var(--c); filter:brightness(1.35);}
   .reliability-label{color:var(--ink-dim);}
-  .home-disclaimer{
-    max-width:62ch; margin:28px auto 0; padding:12px 16px; border:1px dashed var(--line-strong); border-radius:8px;
-    background:rgba(255,255,255,0.02); font-size:11.5px; line-height:1.7; color:var(--ink-dim);
-  }
-  .home-disclaimer b{color:var(--ink); font-weight:600;}
-  .home-disclaimer .discord-handle{user-select:all;}
   /* repères des cartes, sous l'en-tête, à droite ; absents de l'accueil */
   .legend-keys{
     display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px 18px; padding:12px 32px 0;
@@ -141,15 +135,16 @@
   .sound-toggle svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
   .sound-toggle .sound-cross, .sound-toggle[aria-pressed="false"] .sound-waves{display:none;}
   .sound-toggle[aria-pressed="false"] .sound-cross{display:inline;}
-  .lang-switch{display:flex; gap:3px; padding:3px; border:1px solid var(--line-strong); border-radius:8px; background:var(--panel);}
-  .lang-switch button{
-    display:flex; align-items:center; gap:7px; padding:6px 10px; border:1px solid transparent; border-radius:5px;
-    background:none; color:var(--ink-dim); font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+  /* langue : mêmes crans inclinés que les onglets, en ambre */
+  .lang-switch{display:flex; gap:5px;}
+  .lang-switch .tab{--tc:var(--amber); padding:0 14px; font-weight:600;}
+  .lang-switch .tab[aria-pressed="true"]{
+    background:color-mix(in srgb, var(--tc) 30%, var(--bg)); color:#fff;
+    border-bottom-color:color-mix(in srgb, var(--tc) 85%, #fff);
+    box-shadow:0 0 22px color-mix(in srgb, var(--tc) 28%, transparent);
   }
-  .lang-switch button:hover{color:var(--ink); background:rgba(255,255,255,.07);}
-  .lang-switch button[aria-pressed="true"]{color:#fff; border-color:var(--amber); background:rgba(255,159,28,.18);}
-  .lang-switch svg{width:24px; height:16px; border-radius:2px; display:block; opacity:.6;}
-  .lang-switch button[aria-pressed="true"] svg, .lang-switch button:hover svg{opacity:1;}
+  .lang-switch svg{width:20px; height:13px; border-radius:2px; display:block; opacity:.6;}
+  .lang-switch .tab[aria-pressed="true"] svg, .lang-switch .tab:hover svg{opacity:1;}
   .legend-keys span{display:inline-flex; align-items:center; gap:6px;}
   /* choix du prix, en haut à droite de l'arbre : même langage que le choix de la
      langue, avec un curseur qui rebondit en arrivant */
@@ -478,52 +473,34 @@
   .dot{width:8px; height:8px; border-radius:50%; flex-shrink:0;}
   .trunk-root .dot{width:10px; height:10px;}
 
-  /* ========== écran d'accueil ========== */
-  .empty-state{max-width:1500px; margin:0 auto; padding:6px 0 0; text-align:center;}
-  /* tuiles d'accueil : le multirôle au centre, les quatre autres en diagonale */
-  .home-grid{
-    display:grid; grid-template-columns:repeat(3, minmax(0,230px)); grid-auto-rows:minmax(68px,auto);
-    justify-content:center; gap:14px; margin-top:30px;
+  /* texte à gauche, onglets empilés à droite ; une colonne sur mobile */
+  .empty-state{
+    display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:48px; align-items:center;
+    max-width:760px; margin:24px auto 0; padding:0 16px;
   }
-  /* dernier vaisseau ajouté : dans la case libre au-dessus du multirôle */
+  .home-intro{text-align:left;}
+  /* dernier vaisseau ajouté : petite ligne sous l'avis */
   .home-latest{
-    grid-area:1 / 2; align-self:center; margin:0;
-    font-size:10.5px; color:var(--ink-faint); line-height:1.6;
+    margin:18px 0 0;
+    font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:var(--ink-faint);
   }
-  .home-latest b{display:block; font-weight:600; color:var(--ink-dim);}
-  .home-tile{
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:16px 14px;
-    background:var(--panel); color:var(--ink); font:inherit; cursor:pointer;
-    border:1px solid var(--line); border-top:3px solid var(--c); border-radius:10px;
-    transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+  .home-latest b{font-weight:600; color:var(--amber);}
+  .empty-title{font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:600; line-height:1.25; margin:0 0 10px; color:var(--ink);}
+  .empty-sub{margin:0; font-size:12.5px; color:var(--ink-dim); line-height:1.7;}
+  /* avis : note sous le texte, filet ambre à gauche */
+  .home-disclaimer{
+    margin:22px 0 0; padding:2px 0 2px 14px; border-left:2px solid var(--amber-dim);
+    font-size:11px; line-height:1.7; color:var(--ink-faint);
   }
-  .home-tile:hover, .home-tile:focus-visible{
-    transform:translateY(-3px); border-color:var(--c);
-    box-shadow:0 8px 28px color-mix(in srgb, var(--c) 28%, transparent);
-  }
-  .home-tile svg{width:34px; height:34px; fill:none; stroke:var(--c); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
-  .home-name{font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600;}
-  .home-desc{font-size:11px; line-height:1.5; color:var(--ink-dim);}
-  .home-count{font-size:10.5px; color:var(--ink-faint);}
-  .home-tile[data-role="exploration"]{grid-area:1 / 1 / span 2;}
-  .home-tile[data-role="transport"]{grid-area:1 / 3 / span 2;}
-  .home-tile[data-role="multirole"]{grid-area:2 / 2 / span 2;}
-  .home-tile[data-role="mining"]{grid-area:3 / 1 / span 2;}
-  .home-tile[data-role="combat"]{grid-area:3 / 3 / span 2;}
+  .home-disclaimer b{color:var(--ink-dim); font-weight:600;}
+  .home-disclaimer .discord-handle{color:var(--ink); user-select:all;}
+  .home-grid{display:flex; flex-direction:column; gap:8px;}
+  .home-tile{width:100%;}
+  .home-tile:focus-visible{outline:2px solid #fff; outline-offset:2px;}
   @media (max-width:700px){
-    .home-grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:20px;}
-    .home-grid .home-latest{grid-area:1 / 1 / auto / span 2;}
-    .home-grid .home-tile{grid-area:auto;}
-    .home-grid .home-tile[data-role="exploration"]{grid-area:2 / 1;}
-    .home-grid .home-tile[data-role="transport"]{grid-area:2 / 2;}
-    .home-grid .home-tile[data-role="multirole"]{grid-area:3 / 1 / auto / span 2;}
-    .home-grid .home-tile[data-role="mining"]{grid-area:4 / 1;}
-    .home-grid .home-tile[data-role="combat"]{grid-area:4 / 2;}
+    .empty-state{grid-template-columns:1fr; gap:28px; max-width:420px;}
+    .home-grid{width:220px; margin:0 auto;}
   }
-  @media (prefers-reduced-motion:reduce){ .home-tile{transition:none;} }
-  .empty-icon{font-size:26px; color:var(--amber-dim); margin-bottom:14px;}
-  .empty-title{font-family:'Space Grotesk',sans-serif; font-size:17px; margin:0 0 8px;}
-  .empty-sub{max-width:58ch; margin:0 auto; font-size:12.5px; color:var(--ink-dim); line-height:1.6;}
 
   /* ========== fiche détaillée ========== */
   .detail-panel{
@@ -595,11 +572,11 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sound-cross" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
       </button>
       <div class="lang-switch" id="lang-switch" role="group" aria-label="Langue / Language">
-        <button type="button" data-lang="en" lang="en" title="English">
-          <svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3.5" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>EN
+        <button type="button" class="tab" data-lang="en" lang="en" title="English"><span>
+          <svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3.5" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>EN</span>
         </button>
-        <button type="button" data-lang="fr" lang="fr" title="Français">
-          <svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#fff" d="M0 0h3v2H0z"/><path fill="#0055a4" d="M0 0h1v2H0z"/><path fill="#ef4135" d="M2 0h1v2H2z"/></svg>FR
+        <button type="button" class="tab" data-lang="fr" lang="fr" title="Français"><span>
+          <svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#fff" d="M0 0h3v2H0z"/><path fill="#0055a4" d="M0 0h1v2H0z"/><path fill="#ef4135" d="M2 0h1v2H2z"/></svg>FR</span>
         </button>
       </div>
       </div>
@@ -934,11 +911,6 @@ const FRENCH = {
   'Best medium cargo ship': 'Meilleur cargo taille moyenne',
   'Best large cargo ship': 'Meilleur cargo taille grande',
   'Best passenger transport': 'Meilleur transport de passagers',
-  'The do-it-all ship.': 'Le vaisseau à tout faire.',
-  'Jump far and roam the galaxy.': 'Sauter loin et parcourir la galaxie.',
-  'Goods and passengers.': 'Marchandises et passagers.',
-  'Laser, asteroid cores or both.': "Laser, cœurs d'astéroïdes ou les deux.",
-  'Bounty hunting in RES sites.': 'Chasse aux primes dans les sites RES.',
   'Small': 'Petit',
   'Medium': 'Moyen',
   'Large': 'Grand',
@@ -1456,28 +1428,25 @@ function setTreeSize(tree, width, height){
   tree.style.height = height + 'px';
 }
 
-// Icône (tracés SVG, 24 × 24, reprise dans les onglets) et phrase de chaque tuile d'accueil.
+// Icône de chaque spécialité (tracés SVG, 24 × 24) : onglets et tuiles d'accueil.
 const HOME_TILES = {
-  multirole: {desc: 'The do-it-all ship.',
+  multirole: {
     icon: '<path d="M12 3l9 9-9 9-9-9z"/><circle cx="12" cy="12" r="2.5"/>'},
-  exploration: {desc: 'Jump far and roam the galaxy.',
+  exploration: {
     icon: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'},
-  transport: {desc: 'Goods and passengers.',
+  transport: {
     icon: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>'},
-  mining: {desc: 'Laser, asteroid cores or both.',
+  mining: {
     icon: '<path d="M6 4h12l3 5-9 11-9-11z"/><path d="M3 9h18M9 9l3 11 3-11"/>'},
-  combat: {desc: 'Bounty hunting in RES sites.',
+  combat: {
     icon: '<circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/>'},
 };
 
 function homeTile(role){
-  const {desc = '', icon = ''} = HOME_TILES[role.key] || {};
+  const {icon = ''} = HOME_TILES[role.key] || {};
   return `
-    <button type="button" class="home-tile" data-role="${role.key}" style="--c:${role.color}">
-      <svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>
-      <span class="home-name">${escapeHTML(tr(role.label))}</span>
-      <span class="home-desc">${tr(desc)}</span>
-      <span class="home-count">${shipsForRole(role.key).length} ${L('vaisseaux', 'ships')}</span>
+    <button type="button" class="tab home-tile" data-role="${role.key}" style="--tc:${role.color}">
+      <span><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" style="stroke:${role.color}">${icon}</svg>${escapeHTML(tr(role.label))}</span>
     </button>`;
 }
 
@@ -1487,18 +1456,19 @@ function renderEmptyState(tree){
   tree.style.minWidth = '0';
   tree.innerHTML = `
     <div class="empty-state">
-      <div class="empty-icon">✦</div>
+      <div class="home-intro">
       <p class="empty-title">${L('Choisis une spécialité pour afficher son arbre', 'Pick a specialty to display its tree')}</p>
       <p class="empty-sub">${L(
         "Quel vaisseau acheter ensuite ? Descends l'arbre au fil de tes crédits : les vaisseaux vont du moins cher au plus cher. Quand il se divise, suis ton style de jeu. Clique sur un vaisseau pour voir ses stats.",
         'Which ship should you buy next? Work your way down the tree as your credits grow: ships go from cheapest to most expensive. When it splits, follow your play style. Click a ship to see its stats.')}</p>
-      <div class="home-grid">
-        <p class="home-latest">${L('Dernier vaisseau ajouté', 'Latest ship added')}<b>${LATEST_SHIP}</b></p>
-        ${ROLES.map(homeTile).join('')}
-      </div>
       <p class="home-disclaimer">${L(
         "<b>Ces recommandations, c'est mon avis.</b> C'est ok si vous n'êtes pas d'accord ! Si vous avez des suggestions, n'hésitez pas à me contacter sur Discord : <b class='discord-handle'>grenade_</b>",
         "<b>These recommendations are my opinion.</b> It's fine if you disagree! If you have any suggestions, feel free to contact me on Discord: <b class='discord-handle'>grenade_</b>")}</p>
+      <p class="home-latest">${L('Dernier vaisseau', 'Newest ship')} ·<b>${LATEST_SHIP}</b></p>
+      </div>
+      <div class="home-grid">
+        ${ROLES.map(homeTile).join('')}
+      </div>
     </div>`;
   tree.querySelectorAll('.home-tile').forEach(tile => {
     tile.onclick = () => openTab(tile.dataset.role);
